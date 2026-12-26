@@ -3,10 +3,10 @@
 <title>MCLG · Mac 与 iOS 实验版下载</title>
 <link rel="icon" href="MCLG.png">
 <style>{{STYLE}}</style>
-<nav><a class="brand" href="#"><img alt="" src="MCLG.png">MCLG</a><a href="#ios">iOS 下载</a><a href="#changes">更新日志</a><a href="#start">安装指南</a></nav>
+<nav><a class="brand" href="#"><img alt="" src="MCLG.png">MCLG</a><a href="#ios">iOS 下载</a><a href="#changes">更新日志</a><a href="#start">安装指南</a><a href="#support">支持作者</a></nav>
 <main><section><div><b>macOS　 /　 JAVA EDITION</b><h1>MCLG</h1><h2>选好版本，进入世界。</h2><p>为 Mac 设计的 Minecraft Java 版启动器。可以自己搭配游戏版本和加载器，也可以直接下载整合包。每次安装都会以整合包的名字新建独立实例。</p>
 <div class="actions"><a class="download" href="MCLG.jar" download>下载 Mac 版 JAR</a><a href="#ios">iOS 实验版 ↓</a></div>
-<small>版本 {{VERSION}}　·　建议安装 Java 25　·　不含游戏本体</small></div>
+<small>版本 {{VERSION}} · {{JAR_MB}} MB　·　建议安装 Java 25　·　不含游戏本体</small></div>
 <div class="stage"><img class="screen" alt="MCLG 启动器首页" src="home.png"></div></section></main>
 <main id="ios"><section>
 <div><b>iOS 0.2.6　 /　 Horizon 测试版</b>
@@ -19,7 +19,7 @@
 <details><summary>旧版 0.1 · Java 8 Zero</summary>
 <p>面向 1.16.5 的独立实验版，基于 <a href="https://github.com/TomaTheLoser/MaLauncher/tree/23b2097d83b66ded771de5738b3edec3ff0d2b98">MaLauncher</a>（GPL-3.0）。需自行签名，未做真机验证。选择 Java 8 和 1.16.5，勿直接启动最新发行版。</p>
 <div class="actions"><button class="download" id="old-ipa">下载旧版 IPA</button><a href="MCLG-Fabric-1.16.5.zip" download>旧版 Fabric 配置</a></div>
-<small id="old-info" role="status">iOS 14 起 · 仅旧版本</small><code id="old-sha">{{IPA_SHA}}</code></details>
+<small id="old-info" role="status">{{OLD_MB}} MB · iOS 14 起 · 仅旧版本</small><code id="old-sha">{{IPA_SHA}}</code></details>
 </div>
 <div class="ios-guide"><h3>从安装到启动</h3>
 <ol><li>在 Safari 下载并保存 IPA，通过 <a href="https://faq.altstore.io/altstore-classic/">AltStore Classic</a> 等工具使用自己的 Apple 账号签名安装。</li>
@@ -37,9 +37,20 @@
 <article><b>版本隔离</b><h3>同一版本，多个独立实例</h3><p>首页和「整合包管理」都显示整合包名称。同名实例可按版本和编号区分。重复下载同一个整合包也会分开保存，原来的世界、模组和配置都保留。</p></article>
 <article><b>启动器个性化</b><h3>换上喜欢的背景和配色</h3><p>落地声、引线燃烧声和爆炸声依次响起，烟雾散开，露出 MCLG。可单独关闭开场音效，也可以更换首页背景和按钮配色。</p></article>
 <article><b>资源更新</b><h3>只更新你选中的资源</h3><p>在模组管理中点「检测全部更新」，独立安装的前置和已停用模组也会逐个检查。可展开查看明细，勾选后安装，保留启停状态并备份旧文件。</p></article>
-<article><b>下载与启动</b><h3>减少重复下载和校验</h3><p>整合包、模组、光影、资源包和 Minecraft 从 512 KiB 起支持分段下载，单文件最多 16 路。启动时并行检查资源和依赖库，复用未变化的内置组件。</p></article>
+<article><b>下载与启动</b><h3>减少重复下载和校验</h3><p>Minecraft 按地区优先选择官方源或 BMCLAPI，失败时自动切换。查看资源版本时能看到文件大小，下载时可以查看速度和预计剩余时间。</p></article>
 <article><b>启动器更新</b><h3>在启动器里完成升级</h3><p>启动时自动检查新版，在提示中先读更新日志，再决定是否安装。更新前验证签名，保留旧版备份。</p></article>
 </section>
+<article id="support">
+ <div><b>支持作者</b><h2>感谢你使用 MCLG</h2>
+ <p>支持完全自愿，所有功能都可以免费使用。请选择支持方式，用对应的应用扫码并核对收款人。</p>
+ <a class="email" href="mailto:timmycheung1117@gmail.com">timmycheung1117@gmail.com</a></div>
+ <div class="methods">
+  <input type="radio" name="method" id="alipay"><label for="alipay">支付宝</label>
+  <input type="radio" name="method" id="wechat"><label for="wechat">微信</label>
+  <img id="ali-code" alt="支付宝收款码" src="data:image/jpeg;base64,{{ALIPAY}}">
+  <img id="wx-code" alt="微信收款码" src="data:image/jpeg;base64,{{WECHAT}}">
+ </div>
+</article>
 <article id="changes"><b>更新日志</b>{{HISTORY}}</article>
 <article id="start"><b>快速开始</b><h2>在 Mac 上打开 MCLG</h2>
 <ol><li>安装与 Mac 芯片匹配的 JDK 25，下载上方的 JAR 文件。</li><li>用 Java 打开文件，或在下载目录的终端运行 <code>java -jar MCLG.jar</code>。</li><li>按任意键可跳过开场动画。在下载中心选择整合包，或自己选择 Minecraft 版本和加载器。正版登录需要有效的游戏授权和获准的微软应用 ID。</li><li>从 2.4 起，启动时自动检查更新。发现新版后，点击「立即更新」并重新打开启动器即可。</li></ol></article></main>

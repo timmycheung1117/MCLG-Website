@@ -7,11 +7,25 @@ getIPA.onclick=async()=>{
  getIPA.disabled=true;
  try{
   const parts=[]; let received=0;
+  const start=Date.now();
+  function update(n){
+   received+=n;
+   const seconds=Math.ceil((size-received)*(Date.now()-start)/1000/received);
+   const eta=seconds>60?Math.floor(seconds/60)+' 分 '+seconds%60+' 秒':Math.max(1,seconds)+' 秒';
+   info.textContent=(received/1048576).toFixed(1)+' / '+(size/1048576).toFixed(1)+' MB · 剩余约 '+eta;
+  }
   for(let i=0;i<count;i++){
    info.textContent='正在获取安装包 '+(i+1)+' / '+count+'，请保持页面打开';
    const r=await fetch(prefix+i+'.bin',{cache:'no-store'});
    if(!r.ok)throw Error();
-   const part=await r.arrayBuffer();parts.push(part);received+=part.byteLength;
+   if(r.body?.getReader){
+    const reader=r.body.getReader();
+    for(;;){
+     const {done,value}=await reader.read();
+     if(done)break;
+     parts.push(value);update(value.byteLength);
+    }
+   }else{const part=await r.arrayBuffer();parts.push(part);update(part.byteLength)}
   }
   if(received!==size)throw Error();
   info.textContent='正在校验安装包…';

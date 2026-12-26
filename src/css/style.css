@@ -5,3 +5,15 @@
 .appearance{padding-bottom:12px}summary{cursor:pointer;color:#2454ab;font-weight:600}details{padding:10px 0}li{margin-bottom:7px}.stage{padding:6% 4%}nav a:hover{text-decoration:none;color:#265ed2}
 @media(max-width:370px){nav{flex-wrap:wrap;height:auto;padding:12px 0}.brand{width:100%}}
 #ios{border-top:1px solid #16274740}#ios section{grid-template-columns:46% 50%;align-items:start;padding:58px 0}#ios button{border:0;font:inherit;font-weight:600;cursor:pointer}#ios button:disabled{opacity:.65;cursor:wait}.ios-guide{background:white;border-radius:18px;padding:24px 28px;box-shadow:0 0 0 1px #173f3015;min-width:0}.ios-guide ol{padding-left:1.4em}.ios-guide a,#ios .actions a{color:#2454ab;text-decoration:underline}.ios-guide code{display:block;overflow-wrap:anywhere;font-size:13px}.ios-guide details{border-top:1px solid #16274725}#ios strong{color:#944217}@media(max-width:480px){#ios section{padding:32px 0}.ios-guide{padding:20px}#ios .actions{gap:14px;font-size:14px}#ios button{padding:12px 15px}}
+
+#support{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;padding:56px 0}
+#support .email{color:#235bc5;overflow-wrap:anywhere}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#e7efff;padding:20px;border-radius:20px}
+.methods input{position:absolute;opacity:0;width:1px;height:1px}
+.methods label{text-align:center;font-weight:600;color:#fff;border-radius:10px;padding:11px;cursor:pointer;background:#1069d5}
+.methods label[for=wechat]{background:#008251}
+.methods input:checked+label,.methods input:focus-visible+label{outline:2px solid #162747;outline-offset:3px}
+.methods img{display:none;grid-column:1/-1;justify-self:center;margin-top:8px;max-width:100%;max-height:65vh;object-fit:contain}
+#alipay:checked~#ali-code,#wechat:checked~#wx-code{display:block}
+@media(max-width:800px){#support{grid-template-columns:1fr;gap:24px}}
+@media(max-width:560px){nav{flex-wrap:wrap;height:auto;padding:12px 0;justify-content:space-between}.brand{width:100%}}
