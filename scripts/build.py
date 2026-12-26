@@ -53,7 +53,7 @@ ipa=(legacy/"MCLG-iOS-0.1.ipa").read_bytes()
 for name in ("alipay","wechat"):
     image=Path("assets",name+".jpg").read_bytes()
     page=page.replace("{{"+name.upper()+"}}",base64.b64encode(image).decode("ascii"))
-page=page.replace("{{JAR_MB}}",f"{len(jar)/1048576:.2f}").replace("{{OLD_MB}}",f"{len(ipa)/1048576:.1f}")
+page=page.replace("{{JAR_SHA}}",digest).replace("{{JAR_MB}}",f"{len(jar)/1048576:.2f}").replace("{{OLD_MB}}",f"{len(ipa)/1048576:.1f}")
 sha=hashlib.sha256(ipa).hexdigest()
 if sha!="f96502ab722153d390f98fbb181d1c39cab3513d3e4820afbe96e5ca78fcc3fd":raise ValueError("Unexpected iOS build")
 page=page.replace("{{IPA_SHA}}",sha).replace("{{IPA_SIZE}}",str(len(ipa)))
