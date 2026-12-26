@@ -24,7 +24,7 @@ base = release("iOS", config["horizon"])
 temp = tempfile.TemporaryDirectory(dir=".")
 site = Path(temp.name)/"output"
 site.mkdir()
-for name in ["latest.txt", "notes.txt", "MCLG.jar"]:
+for name in ["latest.txt", "notes.txt", "MCLG.jar", "MCLG.dmg"]:
     if (mac/name).is_symlink(): raise ValueError(name)
     shutil.copyfile(mac/name, site/name)
 version,digest,signature=(site/"latest.txt").read_text().splitlines()
@@ -32,6 +32,13 @@ if not re.fullmatch(r"[0-9]{1,6}(?:\.[0-9]{1,6}){1,2}",version):raise ValueError
 if version != mac.name: raise ValueError("Wrong release directory")
 jar=(site/"MCLG.jar").read_bytes()
 if hashlib.sha256(jar).hexdigest()!=digest:raise ValueError("JAR mismatch")
+dmg=(site/"MCLG.dmg").read_bytes()
+dmg_sha=hashlib.sha256(dmg).hexdigest()
+manifest=json.loads((mac/"manifest.json").read_text())
+if manifest["version"]!=version or manifest["files"]["MCLG.dmg"]!=dmg_sha or dmg[-512:-508]!=b"koly":
+    raise ValueError("DMG mismatch")
+if config["macOS"]==version and config.get("dmg_sha256")!=dmg_sha:
+    raise ValueError("Refusing a different disk image for the same version")
 notes=(site/"notes.txt").read_text().split("\n",1)[1]
 with zipfile.ZipFile(site/"MCLG.jar") as archive:
     if archive.read("changes.txt").decode()!=notes or not notes.startswith("MCLG "+version+"\n"):raise ValueError("Notes mismatch")
@@ -53,7 +60,7 @@ ipa=(legacy/"MCLG-iOS-0.1.ipa").read_bytes()
 for name in ("alipay","wechat"):
     image=Path("assets",name+".jpg").read_bytes()
     page=page.replace("{{"+name.upper()+"}}",base64.b64encode(image).decode("ascii"))
-page=page.replace("{{JAR_SHA}}",digest).replace("{{JAR_MB}}",f"{len(jar)/1048576:.2f}").replace("{{OLD_MB}}",f"{len(ipa)/1048576:.1f}")
+page=page.replace("{{DMG_SHA}}",dmg_sha).replace("{{DMG_MB}}",f"{len(dmg)/1048576:.2f}").replace("{{OLD_MB}}",f"{len(ipa)/1048576:.1f}")
 sha=hashlib.sha256(ipa).hexdigest()
 if sha!="f96502ab722153d390f98fbb181d1c39cab3513d3e4820afbe96e5ca78fcc3fd":raise ValueError("Unexpected iOS build")
 page=page.replace("{{IPA_SHA}}",sha).replace("{{IPA_SIZE}}",str(len(ipa)))
@@ -89,7 +96,7 @@ for key,value in {"H_SHA":checksum,"H_COUNT":len(parts),"H_MB":round(len(payload
 for name in ["home.png","skin.png","detail.png","MCLG.png"]:
     src = Path("assets", "icons" if name=="MCLG.png" else "screenshots", name)
     shutil.copyfile(src, site/name)
-files = ["MCLG.jar","latest.txt","notes.txt","index.html","MCLG.png","home.png","skin.png","detail.png"]+iosfiles+[fabric]
+files = ["MCLG.dmg","MCLG.jar","latest.txt","notes.txt","index.html","MCLG.png","home.png","skin.png","detail.png"]+iosfiles+[fabric]
 if set(files) != {p.name for p in site.iterdir()}:
     raise ValueError("Unexpected output")
 if args.archive:
@@ -116,6 +123,7 @@ site.rename(dest)
 temp.cleanup()
 if args.mac_version:
     config["macOS"] = version
+    config["dmg_sha256"] = dmg_sha
     settings.write_text(json.dumps(config, indent=2)+"\n")
     history.write_text(json.dumps(records, ensure_ascii=False, indent=2)+"\n")
 print(version, digest, len(files), "public files")

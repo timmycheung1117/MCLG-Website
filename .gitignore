@@ -26,3 +26,5 @@ __pycache__/
 .openai/
 .sites-checkout/
 node_modules/
+*.dmg
+*.app/

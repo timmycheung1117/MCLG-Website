@@ -17,3 +17,7 @@
 #alipay:checked~#ali-code,#wechat:checked~#wx-code{display:block}
 @media(max-width:800px){#support{grid-template-columns:1fr;gap:24px}}
 @media(max-width:560px){nav{flex-wrap:wrap;height:auto;padding:12px 0;justify-content:space-between}.brand{width:100%}}
+
+.mac-notice{border-left:3px solid #c97523;padding-left:14px;line-height:1.55;color:#81420f;margin:20px 0 0}
+.mac-notice a,#start a{color:#164eae;text-decoration:underline;text-underline-offset:3px}
+#start p{max-width:52em}#start h3{margin-top:1.2em}.mac-hash{display:block;overflow-wrap:anywhere;font-size:14px}
