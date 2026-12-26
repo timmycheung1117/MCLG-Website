@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCLG · Mac 与 iOS 实验版下载</title>
+<link rel="icon" href="MCLG.png">
+<style>{{STYLE}}</style>
+<nav><a class="brand" href="#"><img alt="" src="MCLG.png">MCLG</a><a href="#ios">iOS 下载</a><a href="#changes">更新日志</a><a href="#start">安装指南</a></nav>
+<main><section><div><b>macOS　 /　 JAVA EDITION</b><h1>MCLG</h1><h2>选好版本，进入世界。</h2><p>为 Mac 设计的 Minecraft Java 版启动器。选择 Minecraft 版本，再选 Fabric、Forge、NeoForge 或原版。每种组合都有独立的存档和配置。</p>
+<div class="actions"><a class="download" href="MCLG.jar" download>下载 Mac 版 JAR</a><a href="#ios">iOS 实验版 ↓</a></div>
+<small>版本 {{VERSION}}　·　建议安装 Java 25　·　不含游戏本体</small></div>
+<div class="stage"><img class="screen" alt="MCLG 启动器首页" src="home.png"></div></section></main>
+<main id="ios"><section>
+<div><b>iOS 0.2.6　 /　 Horizon 测试版</b>
+<h2>MCLG · 26.3</h2>
+<p>点击「启动游戏」，自动校验并安装本机已有的 26.3 资源，完成后直接启动。离线安装无需微软登录或应用 ID。Horizon 原生 Rust 引擎随 IPA 安装，无需下载 Java 或开启 JIT。</p>
+<p><strong>尚未在 iPhone 实测。</strong> 需要自行签名并拥有 Minecraft Java 版。兼容性、触控和性能待验证，部分音效可能缺失。</p>
+<div class="actions"><button type="button" id="get-ipa" class="download">下载 Horizon 测试版 IPA</button></div>
+<small id="ipa-info" role="status">{{H_MB}} MB · iPhone · iOS 16 或更高版本</small>
+<noscript>请启用 JavaScript 下载 IPA。</noscript>
+<details><summary>旧版 0.1 · Java 8 Zero</summary>
+<p>面向 1.16.5 的独立实验版，基于 <a href="https://github.com/TomaTheLoser/MaLauncher/tree/23b2097d83b66ded771de5738b3edec3ff0d2b98">MaLauncher</a>（GPL-3.0）。需自行签名，未做真机验证。选择 Java 8 和 1.16.5，勿直接启动最新发行版。</p>
+<div class="actions"><button class="download" id="old-ipa">下载旧版 IPA</button><a href="MCLG-Fabric-1.16.5.zip" download>旧版 Fabric 配置</a></div>
+<small id="old-info" role="status">iOS 14 起 · 仅旧版本</small><code id="old-sha">{{IPA_SHA}}</code></details>
+</div>
+<div class="ios-guide"><h3>从安装到启动</h3>
+<ol><li>在 Safari 下载并保存 IPA，通过 <a href="https://faq.altstore.io/altstore-classic/">AltStore Classic</a> 等工具使用自己的 Apple 账号签名安装。</li>
+<li>公开版不含游戏文件。首次打开后，将自己的 26.3.jar 和 assets 文件夹放入「文件 → 我的 iPhone → MCLG → 26.3」。已有本机安装可跳过。</li>
+<li>点击「启动游戏」。默认昵称为 Player，可在「账号」修改或导入离线账号 JSON、account-settings.json 和外观 PNG。若未找到资源，可直接选择本地文件夹继续启动。</li></ol>
+<details><summary>安装与修复资源</summary><p>支持含 versions/26.3/26.3.jar、assets/indexes/34.json 和对应 assets/objects 的目录。只使用自己已获授权的游戏文件。缺少可选背景或资源包时相应外观可能不可用。手动修复请到「账号」。选择在线下载时，展开「微软验证与在线下载」。{{H_LOGIN}}验证成功后可联网获取资源。</p></details>
+<details><summary>安装 .hmod</summary><p>建议先不加模组启动。模组中心支持目录内适配 26.3 的 API 0.2 纯内容包。安装后手动启用，右滑看详情，左滑删除。下载文件按目录摘要和清单核对，未核验作者签名。此版本不加载原生代码、WASM 或 Fabric 模组。</p></details>
+<details><summary>引擎来源与文件校验</summary><p>使用 <a href="https://github.com/horizon-rust/horizon/tree/2da1c007d805b4090fc10812762944a3d1a59667">Horizon</a> 与 <a href="https://github.com/NativeCraftLauncherRust/NCLR/tree/b6a06cd7f57a1f26042dc96aa5f9ba2a68e18511">NCLR iOS 适配层及对应源码</a>（LGPL-3.0）。重新链接材料在 IPA 的 Relink 目录。第三方客户端不保证和官方 Java 版完全一致。未附带游戏文件。</p><small>IPA · SHA-256</small><code id="ipa-sha">{{H_SHA}}</code></details>
+</div>
+</section></main>
+<script>{{SCRIPT}}</script>
+<div class="dark" id="features"><section><img class="screen" alt="Iris 资源详情和下载版本列表" src="detail.png"><div><b>Mac 版 · 下载中心</b><h2>一次装好资源和前置</h2><p>选择已安装的游戏，下载中心自动匹配加载器。翻页浏览或按名称搜索模组。没有适配版本时，详情页会展示同一加载器的最新版，并提示不兼容。</p><p>模组、光影和资源包都能检查必需前置。核对版本与文件名，点「安装」一起下载。指定的前置不兼容时，会尝试找出可选的旧版本组合。</p></div></section></div>
+<main class="features-wrap">
+<section class="appearance"><div><b>皮肤与披风</b><h2>出发前，看看你的角色</h2><p>首页显示当前皮肤的头像、名称和模型。点击头像查看全身正面，切换游戏版本后，预览会跟着变化。</p><p>默认外观按离线昵称匹配。Fabric、Forge、NeoForge 和原版都能导入皮肤和披风。每个实例单独保存本地外观。登录正版账号后可同步皮肤、穿戴已拥有的官方披风，让支持正版外观的联机玩家看到。自定义 PNG 披风仅本机可见。</p></div><img class="screen" src="skin.png" alt="MCLG 角色外观页与全身皮肤预览" loading="lazy"></section><section class="features">
+<article><b>版本隔离</b><h3>同一版本，多个独立实例</h3><p>相同版本可以分别安装不同加载器，存档、模组、光影和资源包彼此独立。已安装的组合可直接切换，不会重复创建。</p></article>
+<article><b>启动器个性化</b><h3>换上喜欢的背景和配色</h3><p>选择本机图片作为首页背景，分别调整主要按钮、普通按钮、删除按钮和菜单高亮的颜色。</p></article>
+<article><b>资源更新</b><h3>只更新你选中的资源</h3><p>在模组、光影或资源包管理页点「检测更新」，查看当前实例里这一类资源的新旧版本。勾选后安装，保留启停状态并备份旧文件。</p></article>
+<article><b>下载与启动</b><h3>减少重复下载和校验</h3><p>下载时同步校验，整组文件通过后再安装。启动时同时准备资源和依赖库，再次启动同一实例时复用未变化的校验结果。</p></article>
+<article><b>启动器更新</b><h3>在启动器里完成升级</h3><p>启动时自动检查新版，在提示中先读更新日志，再决定是否安装。更新前验证签名，保留旧版备份。</p></article>
+</section>
+<article id="changes"><b>更新日志</b>{{HISTORY}}</article>
+<article id="start"><b>快速开始</b><h2>在 Mac 上打开 MCLG</h2>
+<ol><li>安装与 Mac 芯片匹配的 JDK 25，下载上方的 JAR 文件。</li><li>用 Java 打开文件，或在下载目录的终端运行 <code>java -jar MCLG.jar</code>。</li><li>在下载中心选择 Minecraft 版本和加载器，再按需添加资源。正版登录需要有效的游戏授权和获准的微软应用 ID。</li><li>从 2.4 起，启动时自动检查更新。发现新版后，点击「立即更新」并重新打开启动器即可。</li></ol></article></main>
+<footer>MCLG 是独立第三方启动器，与 Mojang 和 Microsoft 无隶属关系。　<a href="latest.txt">查看版本与 SHA-256</a></footer></html>
