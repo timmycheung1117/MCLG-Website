@@ -1,7 +1,6 @@
 {
-  "macOS": "2.8.8",
+  "macOS": "2.8.9",
   "horizon": "0.2.6",
   "legacy": "0.1",
-  "horizon_sha256": "c40c25140d1835cdd40ef126545aa2630bd926dd2719dcbc9c80f8e3e7b47b46",
-  "dmg_sha256": "b2bb1fb416d266f2feb63ce6354912f9f23f4498b935010a42905ff26eeff9f4"
+  "horizon_sha256": "c40c25140d1835cdd40ef126545aa2630bd926dd2719dcbc9c80f8e3e7b47b46"
 }

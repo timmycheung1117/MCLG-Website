@@ -6,7 +6,7 @@
 
 ```text
 releases/
-  macOS/2.8.8/    MCLG.dmg, MCLG.jar, latest.txt, notes.txt, manifest.json
+  macOS/2.8.9/    MCLG.jar, latest.txt, notes.txt
   iOS/0.2.6/      MCLG-Horizon.ipa, release.sha256
   iOS/0.1/        MCLG-iOS-0.1.ipa, MCLG-Fabric-1.16.5.zip
 ```
@@ -18,4 +18,4 @@ node tests/verify-ios.cjs
 
 生成的 dist 包含网站和经过校验的下载文件。测试模拟截断、重试、保存与内容比对。构建不会在线发布。正式更新时由签名流程传入 --mac-version 和 --archive，并使用启动器核对更新签名。只允许向已经核实的公开站点同步。
 
-Mac 主下载为 MCLG.dmg，MCLG.jar 供原有启动器更新。构建时核对 DMG 格式和发布清单 SHA-256，同版本不能修改安装包。当前白名单共 18 个公开文件。
+官网直接分发正式签名的 MCLG.jar，页面显示同一文件的 SHA-256。定时同步按构建清单核对所有公开文件。

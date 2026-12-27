@@ -5,9 +5,9 @@
 <style>{{STYLE}}</style>
 <nav><a class="brand" href="#"><img alt="" src="MCLG.png">MCLG</a><a href="#ios">iOS 下载</a><a href="#changes">更新日志</a><a href="#start">安装指南</a><a href="#support">支持作者</a></nav>
 <main><section><div><b>macOS　 /　 JAVA EDITION</b><h1>MCLG</h1><h2>选好版本，进入世界。</h2><p>为 Mac 设计的 Minecraft Java 版启动器。可以自己搭配游戏版本和加载器，也可以直接下载整合包。每次安装都会以整合包的名字新建独立实例。</p>
-<div class="actions"><a class="download" href="MCLG.dmg" download="MCLG.dmg">下载 Mac 版 DMG</a><a href="#start">安装指南</a></div>
-<small>版本 {{VERSION}} · {{DMG_MB}} MB · macOS 14 及以上<br>适用于 Apple 芯片和 Intel Mac</small>
-<p class="mac-notice"><strong>尚未通过 Apple 公证</strong><br>首次打开可能提示「Apple 无法验证」。请先<a href="#mac-check">核对安装包</a>。</p></div>
+<div class="actions"><a class="download" href="MCLG.jar" download="MCLG.jar">下载 MCLG.jar</a><a href="#start">安装指南</a></div>
+<small>版本 {{VERSION}} · {{JAR_MB}} MB · 需要 Java 25 · 不含游戏本体</small>
+<p class="mac-notice"><strong>尚未通过 Apple 公证</strong><br>首次打开可能提示「Apple 无法验证」。请先<a href="#mac-check">核对文件</a>。</p></div>
 <div class="stage"><img class="screen" alt="MCLG 启动器首页" src="home.png"></div></section></main>
 <main id="ios"><section>
 <div><b>iOS 0.2.6　 /　 Horizon 测试版</b>
@@ -53,13 +53,12 @@
  </div>
 </article>
 <article id="changes"><b>更新日志</b>{{HISTORY}}</article>
-<article id="start"><b>Mac 安装指南</b><h2>将 MCLG 拖入「应用程序」</h2>
-<ol><li>下载并打开 <code>MCLG.dmg</code>。将窗口中的 <strong>MCLG.app</strong> 拖到「应用程序」文件夹。</li>
-<li>复制完成后弹出磁盘映像，从「应用程序」打开 MCLG。</li>
-<li>启动器优先使用本机 Java 25。如果尚未安装，可点「下载并打开」，联网获取适合当前芯片的 <a href="https://adoptium.net/temurin/releases/?version=25">Eclipse Temurin 25</a>（约 42 至 56 MB）。</li>
-<li>进入下载中心选择整合包或 Minecraft 版本。安装包不含游戏本体。以后可直接在启动器内更新。</li></ol>
-<h3 id="mac-check">首次打开前核对安装包</h3>
-<p>此版尚未通过 Apple 公证，macOS 可能阻止打开。请在下载目录执行 <code>shasum -a 256 MCLG.dmg</code>，将结果与下方的校验值逐位对照。若摘要不符、来源不明或系统提示恶意软件，请勿打开。</p>
-<p>如果提示「Apple 无法验证」，请先阅读 <a href="https://support.apple.com/zh-cn/102445">Apple 官方说明</a>。仅在确认信任此应用后再决定是否打开。</p>
-<small>MCLG {{VERSION}} · DMG · SHA-256</small><code class="mac-hash">{{DMG_SHA}}</code></article></main>
+<article id="start"><b>快速开始</b><h2>用 Java 打开 MCLG.jar</h2>
+<ol><li>安装与 Mac 芯片匹配的 <a href="https://adoptium.net/temurin/releases/?version=25">JDK 25</a>，然后下载 <a href="MCLG.jar" download="MCLG.jar">MCLG.jar</a>。</li>
+<li>双击文件，或在下载目录打开终端，运行 <code>java -jar MCLG.jar</code>。如果文件已重命名，请使用实际文件名。</li>
+<li>进入下载中心选择整合包或 Minecraft 版本。已有实例、存档和下载队列会保留。以后可以直接在启动器内检查更新。</li></ol>
+<h3 id="mac-check">核对下载文件</h3>
+<p>在下载目录执行 <code>shasum -a 256 MCLG.jar</code>，将结果与下方的校验值对照。若摘要不符、来源不明或系统提示恶意软件，请勿打开。</p>
+<p>此 JAR 未经 Apple 公证。如果出现「Apple 无法验证」提示，请先阅读 <a href="https://support.apple.com/zh-cn/102445">Apple 官方说明</a>，确认文件可信后再决定是否打开。</p>
+<small>MCLG {{VERSION}} · JAR · SHA-256</small><code class="mac-hash">{{JAR_SHA}}</code></article></main>
 <footer>MCLG 是独立第三方启动器，与 Mojang 和 Microsoft 无隶属关系。　<a href="latest.txt">查看版本与 SHA-256</a></footer></html>
